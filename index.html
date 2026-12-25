@@ -195,6 +195,31 @@
         .admin-panel { display: none; }
         .admin-panel.active { display: block; }
 
+        .comm-switcher {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .comm-switcher button {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text);
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .comm-switcher button.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #ffffff;
+        }
+        .comm-panel { display: none; }
+        .comm-panel.active { display: block; }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -301,15 +326,15 @@
             justify-content: center;
             gap: 3px;
             color: #64748b;
-            font-size: 0.74rem;
+            font-size: 0.66rem;
             font-weight: bold;
             cursor: pointer;
             flex: 1;
             height: 100%;
-            padding: 4px 2px;
+            padding: 4px 1px;
             transition: all 0.2s ease;
         }
-        .bottom-nav button .icon { font-size: 1.35rem; line-height: 1; }
+        .bottom-nav button .icon { font-size: 1.25rem; line-height: 1; }
         .bottom-nav button.active {
             color: var(--primary);
             border-top: 3px solid var(--primary);
@@ -321,7 +346,7 @@
 
 <header>
     <h1>🏠💼 የቤት ኪራይ፣ የቅጥር እና ኮሚሽን ማገናኛ</h1>
-    <p>አከራይ፣ ተከራይ፣ ሰራተኛ፣ አሰሪ እና የአድሚን ኮሚሽን ማዕከል</p>
+    <p>አከራይ፣ ተከራይ፣ ሰራተኛ፣ አሰሪ፣ አድሚን እና የኮሚሽን ማዕከል</p>
 </header>
 
 <div class="container">
@@ -478,8 +503,8 @@
         </div>
 
         <div class="admin-subnav">
-            <button id="subtab-rent" class="active" onclick="showAdminSubtab('rent')">🏠 አከራይ ↔ ተከራይ (ማገናኛ & ዋትሳፕ)</button>
-            <button id="subtab-jobs" onclick="showAdminSubtab('jobs')">💼 አሰሪ ↔ ሰራተኛ አገናኝ (& ዋትሳፕ)</button>
+            <button id="subtab-rent" class="active" onclick="showAdminSubtab('rent')">🏠 አከራይ ↔ ተከራይ (ማገናኛ)</button>
+            <button id="subtab-jobs" onclick="showAdminSubtab('jobs')">💼 አሰሪ ↔ ሰራተኛ (ማገናኛ)</button>
         </div>
 
         <div id="panel-rent" class="admin-panel active">
@@ -492,14 +517,37 @@
                 <h2>👥 የተመዘገቡ ተከራዮች</h2>
                 <div class="table-wrapper"><table><thead><tr><th>ተከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>የቤት አይነት</th><th>ሁኔታ</th><th>ዋጋ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="tenantTable"></tbody></table></div>
             </div>
+        </div>
+
+        <div id="panel-jobs" class="admin-panel">
+            <div class="card"><h2>🤝 የሚገናኙ አሰሪ እና ሰራተኛ (Auto-Match)</h2><div id="jobMatchesList"></div></div>
             <div class="card">
-                <h2>📲 የኪራይ ኮሚሽን መረጃ ወደ ዋትሳብ መላኪያ</h2>
+                <h2>👷 የተመዘገቡ ሰራተኞች</h2>
+                <div class="table-wrapper"><table><thead><tr><th>ሰራተኛ</th><th>ስልክ</th><th>ሰፈር</th><th>የስራ ዘርፍ</th><th>ልምድ</th><th>የሚፈለግ ደመወዝ</th><th>እርምጃ</th></tr></thead><tbody id="workerTable"></tbody></table></div>
+            </div>
+            <div class="card">
+                <h2>🏢 የተመዘገቡ አሰሪዎች</h2>
+                <div class="table-wrapper"><table><thead><tr><th>አሰሪ</th><th>ስልክ</th><th>ሰፈር</th><th>ዘርፍ</th><th>ቅጥር አይነት</th><th>ደመወዝ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="employerTable"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. የኮሚሽን ክፍል (ለብቻ የተለየ) -->
+    <div id="commission" class="section">
+        <div class="card">
+            <h2>💰 የኮሚሽን ማስላያ እና ወደ ዋትሳብ መላኪያ</h2>
+            <div class="comm-switcher">
+                <button id="commBtn-rent" class="active" onclick="showCommissionPanel('rent')">🏠 የኪራይ ኮሚሽን (5%)</button>
+                <button id="commBtn-jobs" onclick="showCommissionPanel('jobs')">💼 የቅጥር ኮሚሽን (5%)</button>
+            </div>
+
+            <div id="commPanel-rent" class="comm-panel active">
                 <div class="commission-box">
                     <form id="rentCommissionForm">
                         <div class="form-grid">
                             <div class="form-group"><label>አከራይ እና ተከራይ</label><input type="text" id="rcParties" required></div>
                             <div class="form-group"><label>የቤት ኪራይ ዋጋ (ብር)</label><input type="number" id="rcBasePrice" value="5000" oninput="calcComm('rc')" required></div>
-                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="rcPercent" value="10" oninput="calcComm('rc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="rcPercent" value="5" step="any" oninput="calcComm('rc')" required></div>
                             <div class="form-group"><label>ኮሚሽን (ብር)</label><input type="number" id="rcAmount" readonly style="background:#f1f5f9;font-weight:bold;"></div>
                         </div>
                         <div class="screenshot-box">
@@ -514,26 +562,14 @@
                     <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። (Storage ስላልበራ ፎቶውን በWhatsApp ውስጥ በእጅ ያያይዙ)</div>
                 </div>
             </div>
-        </div>
 
-        <div id="panel-jobs" class="admin-panel">
-            <div class="card"><h2>🤝 የሚገናኙ አሰሪ እና ሰራተኛ (Auto-Match)</h2><div id="jobMatchesList"></div></div>
-            <div class="card">
-                <h2>👷 የተመዘገቡ ሰራተኞች</h2>
-                <div class="table-wrapper"><table><thead><tr><th>ሰራተኛ</th><th>ስልክ</th><th>ሰፈር</th><th>የስራ ዘርፍ</th><th>ልምድ</th><th>የሚፈለግ ደመወዝ</th><th>እርምጃ</th></tr></thead><tbody id="workerTable"></tbody></table></div>
-            </div>
-            <div class="card">
-                <h2>🏢 የተመዘገቡ አሰሪዎች</h2>
-                <div class="table-wrapper"><table><thead><tr><th>አሰሪ</th><th>ስልክ</th><th>ሰፈር</th><th>ዘርፍ</th><th>ቅጥር አይነት</th><th>ደመወዝ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="employerTable"></tbody></table></div>
-            </div>
-            <div class="card">
-                <h2>📲 የቅጥር ኮሚሽን መረጃ ወደ ዋትሳብ መላኪያ</h2>
+            <div id="commPanel-jobs" class="comm-panel">
                 <div class="commission-box">
                     <form id="jobCommissionForm">
                         <div class="form-grid">
                             <div class="form-group"><label>አሰሪ እና ሰራተኛ</label><input type="text" id="jcParties" required></div>
                             <div class="form-group"><label>ወርሃዊ ደመወዝ (ብር)</label><input type="number" id="jcBasePrice" value="4500" oninput="calcComm('jc')" required></div>
-                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="jcPercent" value="15" oninput="calcComm('jc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="jcPercent" value="5" step="any" oninput="calcComm('jc')" required></div>
                             <div class="form-group"><label>ኮሚሽን (ብር)</label><input type="number" id="jcAmount" readonly style="background:#f1f5f9;font-weight:bold;"></div>
                         </div>
                         <div class="screenshot-box">
@@ -558,6 +594,7 @@
     <button id="nav-worker" onclick="showTab('worker')"><span class="icon">👷</span><span>ሰራተኛ</span></button>
     <button id="nav-employer" onclick="showTab('employer')"><span class="icon">🏢</span><span>አሰሪ</span></button>
     <button id="nav-admin" onclick="showTab('admin')"><span class="icon">⚙️</span><span>አድሚን</span></button>
+    <button id="nav-commission" onclick="showTab('commission')"><span class="icon">💰</span><span>ኮሚሽን</span></button>
 </nav>
 
 <script type="module">
@@ -644,6 +681,13 @@
         document.getElementById("subtab-" + subId).classList.add("active");
     };
 
+    window.showCommissionPanel = function(mode) {
+        document.querySelectorAll(".comm-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".comm-switcher button").forEach(b => b.classList.remove("active"));
+        document.getElementById("commPanel-" + mode).classList.add("active");
+        document.getElementById("commBtn-" + mode).classList.add("active");
+    };
+
     window.previewScreenshot = function(prefix) {
         const input = document.getElementById(prefix + "Screenshot");
         const wrap = document.getElementById(prefix + "PreviewWrap");
@@ -689,7 +733,6 @@
 
         const waUrl = `https://wa.me/${ADMIN_WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
 
-        // በጀርባ መዝግብ (Storage ቢዘጋም WhatsApp እንዳይቋረጥ)
         (async () => {
             let photoUrl = "";
             try {
@@ -781,15 +824,19 @@
     window.fillRentCommission = function(lName, tName, price) {
         rcParties.value = `${lName} (አከራይ) ↔ ${tName} (ተከራይ)`;
         rcBasePrice.value = price;
+        rcPercent.value = 5;
         calcComm("rc");
-        rcParties.scrollIntoView({ behavior: "smooth" });
+        showCommissionPanel("rent");
+        showTab("commission");
     };
 
     window.fillJobCommission = function(eName, wName, salary) {
         jcParties.value = `${eName} (አሰሪ) ↔ ${wName} (ሰራተኛ)`;
         jcBasePrice.value = salary;
+        jcPercent.value = 5;
         calcComm("jc");
-        jcParties.scrollIntoView({ behavior: "smooth" });
+        showCommissionPanel("jobs");
+        showTab("commission");
     };
 
     function sameLocation(a, b) {
