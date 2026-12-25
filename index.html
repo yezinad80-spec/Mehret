@@ -214,9 +214,24 @@
         .stat-box h3 { margin: 0; font-size: 1.45rem; color: var(--text); }
         .stat-box p { margin: 5px 0 0; color: #64748b; font-size: 0.83rem; }
 
-        .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
-        th, td { padding: 11px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.86rem;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        td.wrap-cell { white-space: normal; min-width: 140px; }
         th { background: #f8fafc; color: var(--primary); font-weight: bold; }
         tr:hover { background: #f1f5f9; }
 
@@ -496,7 +511,7 @@
                         </div>
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል።</div>
+                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። (Storage ስላልበራ ፎቶውን በWhatsApp ውስጥ በእጅ ያያይዙ)</div>
                 </div>
             </div>
         </div>
@@ -530,7 +545,7 @@
                         </div>
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል።</div>
+                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። (Storage ስላልበራ ፎቶውን በWhatsApp ውስጥ በእጅ ያያይዙ)</div>
                 </div>
             </div>
         </div>
@@ -575,6 +590,15 @@
         rc: { file: null, fileName: "", objectUrl: "" },
         jc: { file: null, fileName: "", objectUrl: "" }
     };
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
 
     function bindListeners() {
         const cols = [
@@ -649,18 +673,7 @@
     };
 
     async function handleWhatsAppSend(typeLabel, prefix, item) {
-        let photoUrl = "";
         const file = screenshotState[prefix].file;
-        try {
-            if (file) {
-                const storageRef = ref(storage, `commission_proofs/${Date.now()}_${file.name}`);
-                await uploadBytes(storageRef, file);
-                photoUrl = await getDownloadURL(storageRef);
-            }
-            await addDoc(collection(db, "commission_logs"), { type: typeLabel, ...item, photoUrl, createdAt: Date.now() });
-        } catch (err) {
-            console.warn("Storage/Log warning:", err);
-        }
 
         const lines = [
             `💰 ${typeLabel} ኮሚሽን ክፍያ መረጃ`,
@@ -670,12 +683,34 @@
             `📊 ፐርሰንት፡ ${item.percent}%`,
             `✅ የኮሚሽን መጠን፡ ${item.amount.toLocaleString()} ብር`
         ];
-        if (photoUrl) lines.push(`🖼️ ስክሪንሾት ሊንክ፡ ${photoUrl}`);
-        else if (screenshotState[prefix].fileName) lines.push(`📷 ስክሪንሾት ፋይል፡ ${screenshotState[prefix].fileName}`);
+        if (screenshotState[prefix].fileName) {
+            lines.push(`📷 ስክሪንሾት ፋይል፡ ${screenshotState[prefix].fileName} (በWhatsApp ያያይዙ)`);
+        }
 
         const waUrl = `https://wa.me/${ADMIN_WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-        const win = window.open(waUrl, "_blank", "noopener");
-        if (!win) window.location.href = waUrl;
+
+        // በጀርባ መዝግብ (Storage ቢዘጋም WhatsApp እንዳይቋረጥ)
+        (async () => {
+            let photoUrl = "";
+            try {
+                if (file) {
+                    const storageRef = ref(storage, `commission_proofs/${Date.now()}_${file.name}`);
+                    await uploadBytes(storageRef, file);
+                    photoUrl = await getDownloadURL(storageRef);
+                }
+                await addDoc(collection(db, "commission_logs"), {
+                    type: typeLabel,
+                    ...item,
+                    fileName: screenshotState[prefix].fileName || "",
+                    photoUrl,
+                    createdAt: Date.now()
+                });
+            } catch (err) {
+                console.warn("Storage/Log warning:", err);
+            }
+        })();
+
+        window.location.href = waUrl;
     }
 
     document.getElementById("landlordForm").addEventListener("submit", async (e) => {
@@ -771,50 +806,66 @@
 
         landlordTable.innerHTML = state.landlords.length ? state.landlords.map(l => `
             <tr>
-                <td><strong>${l.name}</strong><br><small style="color:#64748b">${l.note || ""}</small></td>
-                <td>${l.phone}</td><td>${l.location}</td><td>${l.type} (${l.size})</td>
-                <td><span class="badge ${l.material === "ጭቃ" ? "badge-mud" : "badge-gypsum"}">${l.material}</span></td>
+                <td class="wrap-cell"><strong>${escapeHtml(l.name)}</strong>${l.note ? `<br><small style="color:#64748b">${escapeHtml(l.note)}</small>` : ""}</td>
+                <td>${escapeHtml(l.phone)}</td>
+                <td>${escapeHtml(l.location)}</td>
+                <td class="wrap-cell">${escapeHtml(l.type)} (${escapeHtml(l.size)})</td>
+                <td><span class="badge ${l.material === "ጭቃ" ? "badge-mud" : "badge-gypsum"}">${escapeHtml(l.material)}</span></td>
                 <td><strong>${Number(l.price).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('landlords','${l.id}')">ሰርዝ</button></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('landlords','${escapeHtml(l.id)}')">ሰርዝ</button></td>
             </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ቤት የለም።</td></tr>`;
 
         tenantTable.innerHTML = state.tenants.length ? state.tenants.map(t => `
             <tr>
-                <td><strong>${t.name}</strong></td><td>${t.phone}</td><td>${t.location}</td>
-                <td>${t.type}</td><td>${t.status}</td><td><strong>${Number(t.budget).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('tenants','${t.id}')">ሰርዝ</button></td>
+                <td class="wrap-cell"><strong>${escapeHtml(t.name)}</strong></td>
+                <td>${escapeHtml(t.phone)}</td>
+                <td>${escapeHtml(t.location)}</td>
+                <td>${escapeHtml(t.type)}</td>
+                <td>${escapeHtml(t.status)}</td>
+                <td><strong>${Number(t.budget).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('tenants','${escapeHtml(t.id)}')">ሰርዝ</button></td>
             </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ተከራይ የለም።</td></tr>`;
 
         let rentMatches = "";
         state.landlords.forEach(l => state.tenants.forEach(t => {
             if (sameLocation(l.location, t.location) && Number(t.budget) >= Number(l.price)) {
-                rentMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${l.name}</strong> (${l.location}, ${Number(l.price).toLocaleString()} ብር) ↔ <strong>${t.name}</strong> (${t.phone})</div>
-                <button class="btn-sm btn-connect" onclick="fillRentCommission('${l.name}','${t.name}',${l.price})">አገናኝና ኮሚሽን አስላ</button></div>`;
+                const safeL = escapeHtml(l.name).replace(/'/g, "\\'");
+                const safeT = escapeHtml(t.name).replace(/'/g, "\\'");
+                rentMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${escapeHtml(l.name)}</strong> (${escapeHtml(l.location)}, ${Number(l.price).toLocaleString()} ብር) ↔ <strong>${escapeHtml(t.name)}</strong> (${escapeHtml(t.phone)})</div>
+                <button class="btn-sm btn-connect" onclick="fillRentCommission('${safeL}','${safeT}',${Number(l.price)})">አገናኝና ኮሚሽን አስላ</button></div>`;
             }
         }));
         rentMatchesList.innerHTML = rentMatches || `<p style="color:#64748b;text-align:center;">የሚገናኝ አከራይ እና ተከራይ አልተገኘም።</p>`;
 
         workerTable.innerHTML = state.workers.length ? state.workers.map(w => `
             <tr>
-                <td><strong>${w.name}</strong><br><small style="color:#64748b">${w.note || ""}</small></td>
-                <td>${w.phone}</td><td>${w.location}</td><td><span class="badge badge-job">${w.role}</span></td>
-                <td>${w.exp}</td><td><strong>${Number(w.salary).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('workers','${w.id}')">ሰርዝ</button></td>
+                <td class="wrap-cell"><strong>${escapeHtml(w.name)}</strong>${w.note ? `<br><small style="color:#64748b">${escapeHtml(w.note)}</small>` : ""}</td>
+                <td>${escapeHtml(w.phone)}</td>
+                <td>${escapeHtml(w.location)}</td>
+                <td><span class="badge badge-job">${escapeHtml(w.role)}</span></td>
+                <td>${escapeHtml(w.exp)}</td>
+                <td><strong>${Number(w.salary).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('workers','${escapeHtml(w.id)}')">ሰርዝ</button></td>
             </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ሰራተኛ የለም።</td></tr>`;
 
         employerTable.innerHTML = state.employers.length ? state.employers.map(e => `
             <tr>
-                <td><strong>${e.name}</strong><br><small style="color:#64748b">${e.note || ""}</small></td>
-                <td>${e.phone}</td><td>${e.location}</td><td><span class="badge badge-job">${e.role}</span></td>
-                <td>${e.shift}</td><td><strong>${Number(e.budget).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('employers','${e.id}')">ሰርዝ</button></td>
+                <td class="wrap-cell"><strong>${escapeHtml(e.name)}</strong>${e.note ? `<br><small style="color:#64748b">${escapeHtml(e.note)}</small>` : ""}</td>
+                <td>${escapeHtml(e.phone)}</td>
+                <td>${escapeHtml(e.location)}</td>
+                <td><span class="badge badge-job">${escapeHtml(e.role)}</span></td>
+                <td>${escapeHtml(e.shift)}</td>
+                <td><strong>${Number(e.budget).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('employers','${escapeHtml(e.id)}')">ሰርዝ</button></td>
             </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ አሰሪ የለም።</td></tr>`;
 
         let jobMatches = "";
         state.employers.forEach(e => state.workers.forEach(w => {
             if (e.role === w.role && (sameLocation(e.location, w.location) || Number(e.budget) >= Number(w.salary))) {
-                jobMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${e.name}</strong> (${e.role}) ↔ <strong>${w.name}</strong> (${w.phone})</div>
-                <button class="btn-sm btn-connect" style="background:var(--indigo)" onclick="fillJobCommission('${e.name}','${w.name}',${w.salary})">አገናኝና ኮሚሽን አስላ</button></div>`;
+                const safeE = escapeHtml(e.name).replace(/'/g, "\\'");
+                const safeW = escapeHtml(w.name).replace(/'/g, "\\'");
+                jobMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.role)}) ↔ <strong>${escapeHtml(w.name)}</strong> (${escapeHtml(w.phone)})</div>
+                <button class="btn-sm btn-connect" style="background:var(--indigo)" onclick="fillJobCommission('${safeE}','${safeW}',${Number(w.salary)})">አገናኝና ኮሚሽን አስላ</button></div>`;
             }
         }));
         jobMatchesList.innerHTML = jobMatches || `<p style="color:#64748b;text-align:center;">የሚገናኝ አሰሪ እና ሰራተኛ አልተገኘም።</p>`;
