@@ -245,7 +245,7 @@
         }
         table {
             width: 100%;
-            min-width: 640px;
+            min-width: 580px;
             border-collapse: collapse;
             margin-top: 10px;
             font-size: 0.86rem;
@@ -280,7 +280,6 @@
             font-size: 0.8rem;
             color: white;
         }
-        .btn-del { background: #ef4444; }
         .btn-connect { background: var(--accent); margin-right: 5px; }
 
         .match-card {
@@ -511,11 +510,11 @@
             <div class="card"><h2>🤝 የሚገናኙ አከራይ እና ተከራይ (Auto-Match)</h2><div id="rentMatchesList"></div></div>
             <div class="card">
                 <h2>📋 የተመዘገቡ አከራዮች (ቤቶች)</h2>
-                <div class="table-wrapper"><table><thead><tr><th>አከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>አይነት / ስፋት</th><th>ግንባታ</th><th>ዋጋ (ወር)</th><th>እርምጃ</th></tr></thead><tbody id="landlordTable"></tbody></table></div>
+                <div class="table-wrapper"><table><thead><tr><th>አከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>አይነት / ስፋት</th><th>ግንባታ</th><th>ዋጋ (ወር)</th></tr></thead><tbody id="landlordTable"></tbody></table></div>
             </div>
             <div class="card">
                 <h2>👥 የተመዘገቡ ተከራዮች</h2>
-                <div class="table-wrapper"><table><thead><tr><th>ተከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>የቤት አይነት</th><th>ሁኔታ</th><th>ዋጋ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="tenantTable"></tbody></table></div>
+                <div class="table-wrapper"><table><thead><tr><th>ተከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>የቤት አይነት</th><th>ሁኔታ</th><th>ዋጋ አቅም</th></tr></thead><tbody id="tenantTable"></tbody></table></div>
             </div>
         </div>
 
@@ -523,16 +522,16 @@
             <div class="card"><h2>🤝 የሚገናኙ አሰሪ እና ሰራተኛ (Auto-Match)</h2><div id="jobMatchesList"></div></div>
             <div class="card">
                 <h2>👷 የተመዘገቡ ሰራተኞች</h2>
-                <div class="table-wrapper"><table><thead><tr><th>ሰራተኛ</th><th>ስልክ</th><th>ሰፈር</th><th>የስራ ዘርፍ</th><th>ልምድ</th><th>የሚፈለግ ደመወዝ</th><th>እርምጃ</th></tr></thead><tbody id="workerTable"></tbody></table></div>
+                <div class="table-wrapper"><table><thead><tr><th>ሰራተኛ</th><th>ስልክ</th><th>ሰፈር</th><th>የስራ ዘርፍ</th><th>ልምድ</th><th>የሚፈለግ ደመወዝ</th></tr></thead><tbody id="workerTable"></tbody></table></div>
             </div>
             <div class="card">
                 <h2>🏢 የተመዘገቡ አሰሪዎች</h2>
-                <div class="table-wrapper"><table><thead><tr><th>አሰሪ</th><th>ስልክ</th><th>ሰፈር</th><th>ዘርፍ</th><th>ቅጥር አይነት</th><th>ደመወዝ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="employerTable"></tbody></table></div>
+                <div class="table-wrapper"><table><thead><tr><th>አሰሪ</th><th>ስልክ</th><th>ሰፈር</th><th>ዘርፍ</th><th>ቅጥር አይነት</th><th>ደመወዝ አቅም</th></tr></thead><tbody id="employerTable"></tbody></table></div>
             </div>
         </div>
     </div>
 
-    <!-- 6. የኮሚሽን ክፍል (ለብቻ የተለየ) -->
+    <!-- 6. የኮሚሽን ክፍል -->
     <div id="commission" class="section">
         <div class="card">
             <h2>💰 የኮሚሽን ማስላያ እና ወደ ዋትሳብ መላኪያ</h2>
@@ -600,7 +599,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const ADMIN_WHATSAPP_PHONE = "251919672364";
@@ -659,11 +658,6 @@
     async function createRecord(colName, data) {
         await addDoc(collection(db, colName), { ...data, createdAt: Date.now() });
     }
-
-    window.deleteItem = async function(colName, id) {
-        if (!confirm("ይህን መረጃ መሰረዝ ይፈልጋሉ?")) return;
-        await deleteDoc(doc(db, colName, id));
-    };
 
     window.showTab = function(tabId) {
         document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -859,8 +853,7 @@
                 <td class="wrap-cell">${escapeHtml(l.type)} (${escapeHtml(l.size)})</td>
                 <td><span class="badge ${l.material === "ጭቃ" ? "badge-mud" : "badge-gypsum"}">${escapeHtml(l.material)}</span></td>
                 <td><strong>${Number(l.price).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('landlords','${escapeHtml(l.id)}')">ሰርዝ</button></td>
-            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ቤት የለም።</td></tr>`;
+            </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">የተመዘገበ ቤት የለም።</td></tr>`;
 
         tenantTable.innerHTML = state.tenants.length ? state.tenants.map(t => `
             <tr>
@@ -870,8 +863,7 @@
                 <td>${escapeHtml(t.type)}</td>
                 <td>${escapeHtml(t.status)}</td>
                 <td><strong>${Number(t.budget).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('tenants','${escapeHtml(t.id)}')">ሰርዝ</button></td>
-            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ተከራይ የለም።</td></tr>`;
+            </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">የተመዘገበ ተከራይ የለም።</td></tr>`;
 
         let rentMatches = "";
         state.landlords.forEach(l => state.tenants.forEach(t => {
@@ -892,8 +884,7 @@
                 <td><span class="badge badge-job">${escapeHtml(w.role)}</span></td>
                 <td>${escapeHtml(w.exp)}</td>
                 <td><strong>${Number(w.salary).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('workers','${escapeHtml(w.id)}')">ሰርዝ</button></td>
-            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ሰራተኛ የለም።</td></tr>`;
+            </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">የተመዘገበ ሰራተኛ የለም።</td></tr>`;
 
         employerTable.innerHTML = state.employers.length ? state.employers.map(e => `
             <tr>
@@ -903,8 +894,7 @@
                 <td><span class="badge badge-job">${escapeHtml(e.role)}</span></td>
                 <td>${escapeHtml(e.shift)}</td>
                 <td><strong>${Number(e.budget).toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('employers','${escapeHtml(e.id)}')">ሰርዝ</button></td>
-            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ አሰሪ የለም።</td></tr>`;
+            </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">የተመዘገበ አሰሪ የለም።</td></tr>`;
 
         let jobMatches = "";
         state.employers.forEach(e => state.workers.forEach(w => {
