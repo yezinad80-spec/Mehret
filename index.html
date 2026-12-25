@@ -42,6 +42,17 @@
             padding: 0 14px;
         }
 
+        .status-banner {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+
         .section { display: none; }
         .section.active { display: block; animation: fadeIn 0.25s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -299,6 +310,7 @@
 </header>
 
 <div class="container">
+    <div id="backendStatus" class="status-banner">⏳ ከFirebase ጋር እየተገናኘ ነው...</div>
 
     <!-- 1. የአከራይ ክፍል -->
     <div id="landlord" class="section active">
@@ -306,18 +318,9 @@
             <h2>🏡 የአከራይ ቤት ማስመዝገቢያ ፎርም</h2>
             <form id="landlordForm">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>የአከራይ ስም</label>
-                        <input type="text" id="lName" placeholder="ለምሳሌ፡ አቶ አበበ" required>
-                    </div>
-                    <div class="form-group">
-                        <label>ስልክ ቁጥር</label>
-                        <input type="tel" id="lPhone" placeholder="09..." required>
-                    </div>
-                    <div class="form-group">
-                        <label>ሰፈር / አካባቢ</label>
-                        <input type="text" id="lLocation" placeholder="ለምሳሌ፡ አባይ ዳር / መናኸሪያ" required>
-                    </div>
+                    <div class="form-group"><label>የአከራይ ስም</label><input type="text" id="lName" placeholder="ለምሳሌ፡ አቶ አበበ" required></div>
+                    <div class="form-group"><label>ስልክ ቁጥር</label><input type="tel" id="lPhone" placeholder="09..." required></div>
+                    <div class="form-group"><label>ሰፈር / አካባቢ</label><input type="text" id="lLocation" placeholder="ለምሳሌ፡ አባይ ዳር / መናኸሪያ" required></div>
                     <div class="form-group">
                         <label>የቤት አይነት</label>
                         <select id="lType" required>
@@ -329,16 +332,10 @@
                             <option value="የንግድ ቤት">የንግድ ቤት</option>
                         </select>
                     </div>
+                    <div class="form-group"><label>ወርሃዊ ዋጋ (በብር)</label><input type="number" id="lPrice" placeholder="ለምሳሌ፡ 5000" required></div>
+                    <div class="form-group"><label>የቤቱ ስፋት</label><input type="text" id="lSize" placeholder="ለምሳሌ፡ 4x4 ወይም 40 ካሬ" required></div>
                     <div class="form-group">
-                        <label>ወርሃዊ ዋጋ (በብር)</label>
-                        <input type="number" id="lPrice" placeholder="ለምሳሌ፡ 5000" required>
-                    </div>
-                    <div class="form-group">
-                        <label>የቤቱ ስፋት (በካሬ ሜትር ወይም መጠን)</label>
-                        <input type="text" id="lSize" placeholder="ለምሳሌ፡ 4x4 ወይም 40 ካሬ" required>
-                    </div>
-                    <div class="form-group">
-                        <label>የግንባታ አይነት (ጭቃ / ጅብሰም)</label>
+                        <label>የግንባታ አይነት</label>
                         <select id="lMaterial" required>
                             <option value="ጭቃ">ጭቃ</option>
                             <option value="ጅብሰም">ጅብሰም</option>
@@ -346,10 +343,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="form-group" style="margin-top: 14px;">
-                    <label>ተጨማሪ ማብራሪያ (ውሃ፣ መብራት፣ ሽንት ቤት...)</label>
-                    <textarea id="lNote" rows="2" placeholder="ለምሳሌ፡ የግል መብራት እና ውሃ ያለው..."></textarea>
-                </div>
+                <div class="form-group" style="margin-top: 14px;"><label>ተጨማሪ ማብራሪያ</label><textarea id="lNote" rows="2"></textarea></div>
                 <button type="submit" class="btn-submit">ቤቱን መዝግብ</button>
             </form>
         </div>
@@ -361,18 +355,9 @@
             <h2>🔍 የተከራይ ፍላጎት ማስመዝገቢያ ፎርም</h2>
             <form id="tenantForm">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>የተከራይ ስም</label>
-                        <input type="text" id="tName" placeholder="ለምሳሌ፡ ወ/ሪት ትዕግስት" required>
-                    </div>
-                    <div class="form-group">
-                        <label>ስልክ ቁጥር</label>
-                        <input type="tel" id="tPhone" placeholder="09..." required>
-                    </div>
-                    <div class="form-group">
-                        <label>የሚፈልጉት ሰፈር / አካባቢ</label>
-                        <input type="text" id="tLocation" placeholder="ለምሳሌ፡ አባይ ዳር / መናኸሪያ" required>
-                    </div>
+                    <div class="form-group"><label>የተከራይ ስም</label><input type="text" id="tName" placeholder="ለምሳሌ፡ ወ/ሪት ትዕግስት" required></div>
+                    <div class="form-group"><label>ስልክ ቁጥር</label><input type="tel" id="tPhone" placeholder="09..." required></div>
+                    <div class="form-group"><label>የሚፈልጉት ሰፈር / አካባቢ</label><input type="text" id="tLocation" required></div>
                     <div class="form-group">
                         <label>የሚፈልጉት የቤት አይነት</label>
                         <select id="tType" required>
@@ -384,12 +369,9 @@
                             <option value="የንግድ ቤት">የንግድ ቤት</option>
                         </select>
                     </div>
+                    <div class="form-group"><label>ከፍተኛ የዋጋ አቅም (ብር)</label><input type="number" id="tBudget" required></div>
                     <div class="form-group">
-                        <label>ከፍተኛ የዋጋ አቅም (በወር በብር)</label>
-                        <input type="number" id="tBudget" placeholder="ለምሳሌ፡ 6000" required>
-                    </div>
-                    <div class="form-group">
-                        <label>የነዋሪ ሁኔታ (ቤተሰብ / ላጤ)</label>
+                        <label>የነዋሪ ሁኔታ</label>
                         <select id="tStatus" required>
                             <option value="ወንደ ላጤ">ወንደ ላጤ</option>
                             <option value="ሴተ ላጤ">ሴተ ላጤ</option>
@@ -410,18 +392,9 @@
             <h2>👷 የሰራተኛ መመዝገቢያ ፎርም</h2>
             <form id="workerForm">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>ሙሉ ስም</label>
-                        <input type="text" id="wName" placeholder="ለምሳሌ፡ ዳዊት ተስፋዬ" required>
-                    </div>
-                    <div class="form-group">
-                        <label>ስልክ ቁጥር</label>
-                        <input type="tel" id="wPhone" placeholder="09..." required>
-                    </div>
-                    <div class="form-group">
-                        <label>ሰፈር / የሚገኙበት አካባቢ</label>
-                        <input type="text" id="wLocation" placeholder="ለምሳሌ፡ መሃል ከተማ / ቀበሌ 04" required>
-                    </div>
+                    <div class="form-group"><label>ሙሉ ስም</label><input type="text" id="wName" required></div>
+                    <div class="form-group"><label>ስልክ ቁጥር</label><input type="tel" id="wPhone" required></div>
+                    <div class="form-group"><label>ሰፈር / አካባቢ</label><input type="text" id="wLocation" required></div>
                     <div class="form-group">
                         <label>የስራ ዘርፍ / ሙያ</label>
                         <select id="wRole" required>
@@ -434,19 +407,10 @@
                             <option value="ሌላ ሙያ">ሌላ ሙያ</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>የስራ ልምድ</label>
-                        <input type="text" id="wExp" placeholder="ለምሳሌ፡ 2 ዓመት / አዲስ" required>
-                    </div>
-                    <div class="form-group">
-                        <label>የሚፈለግ ደመወዝ (በወር በብር)</label>
-                        <input type="number" id="wSalary" placeholder="ለምሳሌ፡ 4500" required>
-                    </div>
+                    <div class="form-group"><label>የስራ ልምድ</label><input type="text" id="wExp" required></div>
+                    <div class="form-group"><label>የሚፈለግ ደመወዝ (ብር)</label><input type="number" id="wSalary" required></div>
                 </div>
-                <div class="form-group" style="margin-top: 14px;">
-                    <label>ተጨማሪ ማስታወሻ (ችሎታ፣ ሰዓት...)</label>
-                    <textarea id="wNote" rows="2" placeholder="ለምሳሌ፡ በሙሉ ጊዜ መስራት እችላለሁ..."></textarea>
-                </div>
+                <div class="form-group" style="margin-top: 14px;"><label>ተጨማሪ ማስታወሻ</label><textarea id="wNote" rows="2"></textarea></div>
                 <button type="submit" class="btn-submit" style="background: var(--indigo);">የሰራተኛ መረጃ መዝግብ</button>
             </form>
         </div>
@@ -458,18 +422,9 @@
             <h2>🏢 የአሰሪ (ቀጣሪ) ፍላጎት ማስመዝገቢያ ፎርም</h2>
             <form id="employerForm">
                 <div class="form-grid">
-                    <div class="form-group">
-                        <label>የአሰሪ / የድርጅት ስም</label>
-                        <input type="text" id="eName" placeholder="ለምሳሌ፡ ባህር ዳር ካፌ / አቶ ሰለሞን" required>
-                    </div>
-                    <div class="form-group">
-                        <label>ስልክ ቁጥር</label>
-                        <input type="tel" id="ePhone" placeholder="09..." required>
-                    </div>
-                    <div class="form-group">
-                        <label>የስራ ቦታ / ሰፈር</label>
-                        <input type="text" id="eLocation" placeholder="ለምሳሌ፡ መሃል ከተማ / ቀበሌ 04" required>
-                    </div>
+                    <div class="form-group"><label>የአሰሪ / የድርጅት ስም</label><input type="text" id="eName" required></div>
+                    <div class="form-group"><label>ስልክ ቁጥር</label><input type="tel" id="ePhone" required></div>
+                    <div class="form-group"><label>የስራ ቦታ / ሰፈር</label><input type="text" id="eLocation" required></div>
                     <div class="form-group">
                         <label>የሚፈለግ የስራ ዘርፍ</label>
                         <select id="eRole" required>
@@ -490,15 +445,9 @@
                             <option value="በቀን / ጊዜያዊ">በቀን / ጊዜያዊ</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>ከፍተኛ የደመወዝ አቅም (በወር በብር)</label>
-                        <input type="number" id="eBudget" placeholder="ለምሳሌ፡ 5500" required>
-                    </div>
+                    <div class="form-group"><label>ከፍተኛ የደመወዝ አቅም (ብር)</label><input type="number" id="eBudget" required></div>
                 </div>
-                <div class="form-group" style="margin-top: 14px;">
-                    <label>ተጨማሪ መስፈርት</label>
-                    <textarea id="eNote" rows="2" placeholder="ለምሳሌ፡ ታማኝ እና የስራ ሰዓት የሚያከብር..."></textarea>
-                </div>
+                <div class="form-group" style="margin-top: 14px;"><label>ተጨማሪ መስፈርት</label><textarea id="eNote" rows="2"></textarea></div>
                 <button type="submit" class="btn-submit" style="background: #0f766e;">የቅጥር ፍላጎት መዝግብ</button>
             </form>
         </div>
@@ -506,332 +455,213 @@
 
     <!-- 5. የአድሚን ክፍል -->
     <div id="admin" class="section">
-
         <div class="stats-grid">
-            <div class="stat-box">
-                <h3 id="statLandlords">0</h3>
-                <p>የተመዘገቡ ቤቶች</p>
-            </div>
-            <div class="stat-box green">
-                <h3 id="statTenants">0</h3>
-                <p>ተከራዮች</p>
-            </div>
-            <div class="stat-box indigo">
-                <h3 id="statWorkers">0</h3>
-                <p>ሰራተኞች</p>
-            </div>
-            <div class="stat-box green">
-                <h3 id="statEmployers">0</h3>
-                <p>አሰሪዎች</p>
-            </div>
+            <div class="stat-box"><h3 id="statLandlords">0</h3><p>የተመዘገቡ ቤቶች</p></div>
+            <div class="stat-box green"><h3 id="statTenants">0</h3><p>ተከራዮች</p></div>
+            <div class="stat-box indigo"><h3 id="statWorkers">0</h3><p>ሰራተኞች</p></div>
+            <div class="stat-box green"><h3 id="statEmployers">0</h3><p>አሰሪዎች</p></div>
         </div>
 
         <div class="admin-subnav">
-            <button id="subtab-rent" class="active" onclick="showAdminSubtab('rent')">
-                🏠 አከራይ ↔ ተከራይ (ማገናኛ & ዋትሳፕ)
-            </button>
-            <button id="subtab-jobs" onclick="showAdminSubtab('jobs')">
-                💼 አሰሪ ↔ ሰራተኛ አገናኝ (& ዋትሳፕ)
-            </button>
+            <button id="subtab-rent" class="active" onclick="showAdminSubtab('rent')">🏠 አከራይ ↔ ተከራይ (ማገናኛ & ዋትሳፕ)</button>
+            <button id="subtab-jobs" onclick="showAdminSubtab('jobs')">💼 አሰሪ ↔ ሰራተኛ አገናኝ (& ዋትሳፕ)</button>
         </div>
 
-        <!-- አማራጭ 1፡ አከራይ እና ተከራይ -->
         <div id="panel-rent" class="admin-panel active">
-            <div class="card">
-                <h2>🤝 የሚገናኙ አከራይ እና ተከራይ (Auto-Match)</h2>
-                <div id="rentMatchesList"></div>
-            </div>
-
+            <div class="card"><h2>🤝 የሚገናኙ አከራይ እና ተከራይ (Auto-Match)</h2><div id="rentMatchesList"></div></div>
             <div class="card">
                 <h2>📋 የተመዘገቡ አከራዮች (ቤቶች)</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>አከራይ</th>
-                                <th>ስልክ</th>
-                                <th>ሰፈር</th>
-                                <th>አይነት / ስፋት</th>
-                                <th>ግንባታ</th>
-                                <th>ዋጋ (ወር)</th>
-                                <th>እርምጃ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="landlordTable"></tbody>
-                    </table>
-                </div>
+                <div class="table-wrapper"><table><thead><tr><th>አከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>አይነት / ስፋት</th><th>ግንባታ</th><th>ዋጋ (ወር)</th><th>እርምጃ</th></tr></thead><tbody id="landlordTable"></tbody></table></div>
             </div>
-
             <div class="card">
                 <h2>👥 የተመዘገቡ ተከራዮች</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ተከራይ</th>
-                                <th>ስልክ</th>
-                                <th>ሰፈር</th>
-                                <th>የቤት አይነት</th>
-                                <th>ሁኔታ</th>
-                                <th>ዋጋ አቅም</th>
-                                <th>እርምጃ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tenantTable"></tbody>
-                    </table>
-                </div>
+                <div class="table-wrapper"><table><thead><tr><th>ተከራይ</th><th>ስልክ</th><th>ሰፈር</th><th>የቤት አይነት</th><th>ሁኔታ</th><th>ዋጋ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="tenantTable"></tbody></table></div>
             </div>
-
             <div class="card">
                 <h2>📲 የኪራይ ኮሚሽን መረጃ ወደ ዋትሳብ መላኪያ</h2>
                 <div class="commission-box">
                     <form id="rentCommissionForm">
                         <div class="form-grid">
-                            <div class="form-group">
-                                <label>አከራይ እና ተከራይ</label>
-                                <input type="text" id="rcParties" placeholder="ለምሳሌ፡ አቶ አበበ ↔ ትዕግስት" required>
-                            </div>
-                            <div class="form-group">
-                                <label>የቤት ኪራይ ዋጋ (ብር)</label>
-                                <input type="number" id="rcBasePrice" placeholder="5000" oninput="calcComm('rc')" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ኮሚሽን (%)</label>
-                                <input type="number" id="rcPercent" value="10" oninput="calcComm('rc')" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ኮሚሽን (ብር)</label>
-                                <input type="number" id="rcAmount" readonly style="background:#f1f5f9; font-weight:bold;">
-                            </div>
+                            <div class="form-group"><label>አከራይ እና ተከራይ</label><input type="text" id="rcParties" required></div>
+                            <div class="form-group"><label>የቤት ኪራይ ዋጋ (ብር)</label><input type="number" id="rcBasePrice" value="5000" oninput="calcComm('rc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="rcPercent" value="10" oninput="calcComm('rc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (ብር)</label><input type="number" id="rcAmount" readonly style="background:#f1f5f9;font-weight:bold;"></div>
                         </div>
-
                         <div class="screenshot-box">
-                            <div class="form-group">
-                                <label>📷 የክፍያ ስክሪንሾት ፎቶ ይምረጡ (Preview)</label>
-                                <input type="file" id="rcScreenshot" accept="image/*" onchange="previewScreenshot('rc')">
-                            </div>
+                            <div class="form-group"><label>📷 የክፍያ ስክሪንሾት ፎቶ ይምረጡ (Preview)</label><input type="file" id="rcScreenshot" accept="image/*" onchange="previewScreenshot('rc')"></div>
                             <div id="rcPreviewWrap" class="preview-wrap">
                                 <img id="rcPreviewImg" alt="የኪራይ ክፍያ ስክሪንሾት ማሳያ">
-                                <div class="preview-meta">
-                                    <span id="rcPreviewName"></span>
-                                    <button type="button" class="btn-clear-img" onclick="clearScreenshot('rc')">ፎቶ አጥፋ</button>
-                                </div>
+                                <div class="preview-meta"><span id="rcPreviewName"></span><button type="button" class="btn-clear-img" onclick="clearScreenshot('rc')">ፎቶ አጥፋ</button></div>
                             </div>
                         </div>
-
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">
-                        መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። ፎቶውን በWhatsApp ውስጥ በቀላሉ ማያያዝ ይችላሉ።
-                    </div>
+                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል።</div>
                 </div>
             </div>
         </div>
 
-        <!-- አማራጭ 2፡ አሰሪ እና ሰራተኛ አገናኝ -->
         <div id="panel-jobs" class="admin-panel">
-            <div class="card">
-                <h2>🤝 የሚገናኙ አሰሪ እና ሰራተኛ (Auto-Match)</h2>
-                <div id="jobMatchesList"></div>
-            </div>
-
+            <div class="card"><h2>🤝 የሚገናኙ አሰሪ እና ሰራተኛ (Auto-Match)</h2><div id="jobMatchesList"></div></div>
             <div class="card">
                 <h2>👷 የተመዘገቡ ሰራተኞች</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ሰራተኛ</th>
-                                <th>ስልክ</th>
-                                <th>ሰፈር</th>
-                                <th>የስራ ዘርፍ</th>
-                                <th>ልምድ</th>
-                                <th>የሚፈለግ ደመወዝ</th>
-                                <th>እርምጃ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="workerTable"></tbody>
-                    </table>
-                </div>
+                <div class="table-wrapper"><table><thead><tr><th>ሰራተኛ</th><th>ስልክ</th><th>ሰፈር</th><th>የስራ ዘርፍ</th><th>ልምድ</th><th>የሚፈለግ ደመወዝ</th><th>እርምጃ</th></tr></thead><tbody id="workerTable"></tbody></table></div>
             </div>
-
             <div class="card">
                 <h2>🏢 የተመዘገቡ አሰሪዎች</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>አሰሪ</th>
-                                <th>ስልክ</th>
-                                <th>ሰፈር</th>
-                                <th>ዘርፍ</th>
-                                <th>ቅጥር አይነት</th>
-                                <th>ደመወዝ አቅም</th>
-                                <th>እርምጃ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="employerTable"></tbody>
-                    </table>
-                </div>
+                <div class="table-wrapper"><table><thead><tr><th>አሰሪ</th><th>ስልክ</th><th>ሰፈር</th><th>ዘርፍ</th><th>ቅጥር አይነት</th><th>ደመወዝ አቅም</th><th>እርምጃ</th></tr></thead><tbody id="employerTable"></tbody></table></div>
             </div>
-
             <div class="card">
                 <h2>📲 የቅጥር ኮሚሽን መረጃ ወደ ዋትሳብ መላኪያ</h2>
                 <div class="commission-box">
                     <form id="jobCommissionForm">
                         <div class="form-grid">
-                            <div class="form-group">
-                                <label>አሰሪ እና ሰራተኛ</label>
-                                <input type="text" id="jcParties" placeholder="ለምሳሌ፡ ባህር ዳር ካፌ ↔ ዳዊት" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ወርሃዊ ደመወዝ (ብር)</label>
-                                <input type="number" id="jcBasePrice" placeholder="4500" oninput="calcComm('jc')" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ኮሚሽን (%)</label>
-                                <input type="number" id="jcPercent" value="15" oninput="calcComm('jc')" required>
-                            </div>
-                            <div class="form-group">
-                                <label>ኮሚሽን (ብር)</label>
-                                <input type="number" id="jcAmount" readonly style="background:#f1f5f9; font-weight:bold;">
-                            </div>
+                            <div class="form-group"><label>አሰሪ እና ሰራተኛ</label><input type="text" id="jcParties" required></div>
+                            <div class="form-group"><label>ወርሃዊ ደመወዝ (ብር)</label><input type="number" id="jcBasePrice" value="4500" oninput="calcComm('jc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (%)</label><input type="number" id="jcPercent" value="15" oninput="calcComm('jc')" required></div>
+                            <div class="form-group"><label>ኮሚሽን (ብር)</label><input type="number" id="jcAmount" readonly style="background:#f1f5f9;font-weight:bold;"></div>
                         </div>
-
                         <div class="screenshot-box">
-                            <div class="form-group">
-                                <label>📷 የክፍያ ስክሪንሾት ፎቶ ይምረጡ (Preview)</label>
-                                <input type="file" id="jcScreenshot" accept="image/*" onchange="previewScreenshot('jc')">
-                            </div>
+                            <div class="form-group"><label>📷 የክፍያ ስክሪንሾት ፎቶ ይምረጡ (Preview)</label><input type="file" id="jcScreenshot" accept="image/*" onchange="previewScreenshot('jc')"></div>
                             <div id="jcPreviewWrap" class="preview-wrap">
                                 <img id="jcPreviewImg" alt="የቅጥር ክፍያ ስክሪንሾት ማሳያ">
-                                <div class="preview-meta">
-                                    <span id="jcPreviewName"></span>
-                                    <button type="button" class="btn-clear-img" onclick="clearScreenshot('jc')">ፎቶ አጥፋ</button>
-                                </div>
+                                <div class="preview-meta"><span id="jcPreviewName"></span><button type="button" class="btn-clear-img" onclick="clearScreenshot('jc')">ፎቶ አጥፋ</button></div>
                             </div>
                         </div>
-
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">
-                        መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። ፎቶውን በWhatsApp ውስጥ በቀላሉ ማያያዝ ይችላሉ።
-                    </div>
+                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል።</div>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 
 <nav class="bottom-nav">
-    <button id="nav-landlord" class="active" onclick="showTab('landlord')">
-        <span class="icon">🏡</span>
-        <span>አከራይ</span>
-    </button>
-    <button id="nav-tenant" onclick="showTab('tenant')">
-        <span class="icon">🔍</span>
-        <span>ተከራይ</span>
-    </button>
-    <button id="nav-worker" onclick="showTab('worker')">
-        <span class="icon">👷</span>
-        <span>ሰራተኛ</span>
-    </button>
-    <button id="nav-employer" onclick="showTab('employer')">
-        <span class="icon">🏢</span>
-        <span>አሰሪ</span>
-    </button>
-    <button id="nav-admin" onclick="showTab('admin')">
-        <span class="icon">⚙️</span>
-        <span>አድሚን</span>
-    </button>
+    <button id="nav-landlord" class="active" onclick="showTab('landlord')"><span class="icon">🏡</span><span>አከራይ</span></button>
+    <button id="nav-tenant" onclick="showTab('tenant')"><span class="icon">🔍</span><span>ተከራይ</span></button>
+    <button id="nav-worker" onclick="showTab('worker')"><span class="icon">👷</span><span>ሰራተኛ</span></button>
+    <button id="nav-employer" onclick="showTab('employer')"><span class="icon">🏢</span><span>አሰሪ</span></button>
+    <button id="nav-admin" onclick="showTab('admin')"><span class="icon">⚙️</span><span>አድሚን</span></button>
 </nav>
 
-<script>
-    const ADMIN_WHATSAPP_PHONE = '251919672364';
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    let landlords = JSON.parse(localStorage.getItem('rh_landlords')) || [];
-    let tenants = JSON.parse(localStorage.getItem('rh_tenants')) || [];
-    let workers = JSON.parse(localStorage.getItem('rh_workers')) || [];
-    let employers = JSON.parse(localStorage.getItem('rh_employers')) || [];
+    const ADMIN_WHATSAPP_PHONE = "251919672364";
 
-    const screenshotState = {
-        rc: { fileName: '', objectUrl: '' },
-        jc: { fileName: '', objectUrl: '' }
+    const firebaseConfig = {
+        apiKey: "AIzaSyCecJWmS56DZqEJkaVTB1kAI5jPwtITRKA",
+        authDomain: "mehret-rental-jobs.firebaseapp.com",
+        projectId: "mehret-rental-jobs",
+        storageBucket: "mehret-rental-jobs.firebasestorage.app",
+        messagingSenderId: "790495936874",
+        appId: "1:790495936874:web:bc31f6dbd6f9e64819e513",
+        measurementId: "G-X0NSPRY4H7"
     };
 
-    function saveData() {
-        localStorage.setItem('rh_landlords', JSON.stringify(landlords));
-        localStorage.setItem('rh_tenants', JSON.stringify(tenants));
-        localStorage.setItem('rh_workers', JSON.stringify(workers));
-        localStorage.setItem('rh_employers', JSON.stringify(employers));
-        renderAdmin();
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    const statusEl = document.getElementById("backendStatus");
+
+    const state = { landlords: [], tenants: [], workers: [], employers: [] };
+    const screenshotState = {
+        rc: { file: null, fileName: "", objectUrl: "" },
+        jc: { file: null, fileName: "", objectUrl: "" }
+    };
+
+    function bindListeners() {
+        const cols = [
+            ["landlords", "landlords"],
+            ["tenants", "tenants"],
+            ["workers", "workers"],
+            ["employers", "employers"]
+        ];
+        cols.forEach(([colName, key]) => {
+            const q = query(collection(db, colName), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snap) => {
+                state[key] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAdmin();
+                statusEl.textContent = "✅ ከFirebase Cloud Database (mehret-rental-jobs) ጋር ተገናኝቷል";
+            }, (err) => {
+                statusEl.textContent = "⚠️ Firestore ማስጠንቀቂያ፡ " + err.message;
+            });
+        });
     }
 
-    function showTab(tabId) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        document.getElementById('nav-' + tabId).classList.add('active');
-        if (tabId === 'admin') renderAdmin();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    async function createRecord(colName, data) {
+        await addDoc(collection(db, colName), { ...data, createdAt: Date.now() });
     }
 
-    function showAdminSubtab(subId) {
-        document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.admin-subnav button').forEach(b => b.classList.remove('active'));
-        document.getElementById('panel-' + subId).classList.add('active');
-        document.getElementById('subtab-' + subId).classList.add('active');
-    }
+    window.deleteItem = async function(colName, id) {
+        if (!confirm("ይህን መረጃ መሰረዝ ይፈልጋሉ?")) return;
+        await deleteDoc(doc(db, colName, id));
+    };
 
-    function previewScreenshot(prefix) {
-        const input = document.getElementById(prefix + 'Screenshot');
-        const wrap = document.getElementById(prefix + 'PreviewWrap');
-        const img = document.getElementById(prefix + 'PreviewImg');
-        const nameEl = document.getElementById(prefix + 'PreviewName');
+    window.showTab = function(tabId) {
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+        document.getElementById(tabId).classList.add("active");
+        document.getElementById("nav-" + tabId).classList.add("active");
+        if (tabId === "admin") renderAdmin();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-        if (screenshotState[prefix].objectUrl) {
-            URL.revokeObjectURL(screenshotState[prefix].objectUrl);
-            screenshotState[prefix].objectUrl = '';
-        }
+    window.showAdminSubtab = function(subId) {
+        document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".admin-subnav button").forEach(b => b.classList.remove("active"));
+        document.getElementById("panel-" + subId).classList.add("active");
+        document.getElementById("subtab-" + subId).classList.add("active");
+    };
 
+    window.previewScreenshot = function(prefix) {
+        const input = document.getElementById(prefix + "Screenshot");
+        const wrap = document.getElementById(prefix + "PreviewWrap");
+        const img = document.getElementById(prefix + "PreviewImg");
+        const nameEl = document.getElementById(prefix + "PreviewName");
+        if (screenshotState[prefix].objectUrl) URL.revokeObjectURL(screenshotState[prefix].objectUrl);
         const file = input.files && input.files[0];
-        if (!file) {
-            wrap.style.display = 'none';
-            screenshotState[prefix].fileName = '';
-            return;
-        }
-
+        if (!file) { wrap.style.display = "none"; screenshotState[prefix] = { file: null, fileName: "", objectUrl: "" }; return; }
         const url = URL.createObjectURL(file);
-        screenshotState[prefix].objectUrl = url;
-        screenshotState[prefix].fileName = file.name;
-
+        screenshotState[prefix] = { file, fileName: file.name, objectUrl: url };
         img.src = url;
         nameEl.textContent = `ፋይል፡ ${file.name}`;
-        wrap.style.display = 'block';
-    }
+        wrap.style.display = "block";
+    };
 
-    function clearScreenshot(prefix) {
-        const input = document.getElementById(prefix + 'Screenshot');
-        const wrap = document.getElementById(prefix + 'PreviewWrap');
-        const img = document.getElementById(prefix + 'PreviewImg');
-        const nameEl = document.getElementById(prefix + 'PreviewName');
+    window.clearScreenshot = function(prefix) {
+        if (screenshotState[prefix].objectUrl) URL.revokeObjectURL(screenshotState[prefix].objectUrl);
+        screenshotState[prefix] = { file: null, fileName: "", objectUrl: "" };
+        document.getElementById(prefix + "Screenshot").value = "";
+        document.getElementById(prefix + "PreviewWrap").style.display = "none";
+    };
 
-        if (screenshotState[prefix].objectUrl) {
-            URL.revokeObjectURL(screenshotState[prefix].objectUrl);
+    window.calcComm = function(prefix) {
+        const price = Number(document.getElementById(prefix + "BasePrice").value) || 0;
+        const pct = Number(document.getElementById(prefix + "Percent").value) || 0;
+        document.getElementById(prefix + "Amount").value = Math.round((price * pct) / 100);
+    };
+
+    async function handleWhatsAppSend(typeLabel, prefix, item) {
+        let photoUrl = "";
+        const file = screenshotState[prefix].file;
+        try {
+            if (file) {
+                const storageRef = ref(storage, `commission_proofs/${Date.now()}_${file.name}`);
+                await uploadBytes(storageRef, file);
+                photoUrl = await getDownloadURL(storageRef);
+            }
+            await addDoc(collection(db, "commission_logs"), { type: typeLabel, ...item, photoUrl, createdAt: Date.now() });
+        } catch (err) {
+            console.warn("Storage/Log warning:", err);
         }
-        screenshotState[prefix] = { fileName: '', objectUrl: '' };
-        input.value = '';
-        img.src = '';
-        nameEl.textContent = '';
-        wrap.style.display = 'none';
-    }
 
-    function buildWhatsAppUrl(text) {
-        return `https://wa.me/${ADMIN_WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
-    }
-
-    function sendCommissionToWhatsApp(typeLabel, prefix, item) {
         const lines = [
             `💰 ${typeLabel} ኮሚሽን ክፍያ መረጃ`,
             `📅 ቀን፡ ${item.date}`,
@@ -840,246 +670,160 @@
             `📊 ፐርሰንት፡ ${item.percent}%`,
             `✅ የኮሚሽን መጠን፡ ${item.amount.toLocaleString()} ብር`
         ];
-        if (screenshotState[prefix].fileName) {
-            lines.push(`📷 ስክሪንሾት ፋይል፡ ${screenshotState[prefix].fileName} (እባክዎ በWhatsApp ያያይዙ)`);
-        }
+        if (photoUrl) lines.push(`🖼️ ስክሪንሾት ሊንክ፡ ${photoUrl}`);
+        else if (screenshotState[prefix].fileName) lines.push(`📷 ስክሪንሾት ፋይል፡ ${screenshotState[prefix].fileName}`);
 
-        const url = buildWhatsAppUrl(lines.join('\n'));
-        const win = window.open(url, '_blank', 'noopener');
-        if (!win) {
-            window.location.href = url;
-        }
+        const waUrl = `https://wa.me/${ADMIN_WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const win = window.open(waUrl, "_blank", "noopener");
+        if (!win) window.location.href = waUrl;
     }
 
-    document.getElementById('landlordForm').addEventListener('submit', function(e) {
+    document.getElementById("landlordForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        landlords.push({
-            id: Date.now(),
-            name: document.getElementById('lName').value.trim(),
-            phone: document.getElementById('lPhone').value.trim(),
-            location: document.getElementById('lLocation').value.trim(),
-            type: document.getElementById('lType').value,
-            price: Number(document.getElementById('lPrice').value),
-            size: document.getElementById('lSize').value.trim(),
-            material: document.getElementById('lMaterial').value,
-            note: document.getElementById('lNote').value.trim()
+        await createRecord("landlords", {
+            name: lName.value.trim(), phone: lPhone.value.trim(), location: lLocation.value.trim(),
+            type: lType.value, price: Number(lPrice.value), size: lSize.value.trim(),
+            material: lMaterial.value, note: lNote.value.trim()
         });
-        saveData();
-        this.reset();
-        alert('የአከራዩ ቤት ተመዝግቧል!');
+        e.target.reset();
+        alert("የአከራዩ ቤት በFirebase ተመዝግቧል!");
     });
 
-    document.getElementById('tenantForm').addEventListener('submit', function(e) {
+    document.getElementById("tenantForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        tenants.push({
-            id: Date.now(),
-            name: document.getElementById('tName').value.trim(),
-            phone: document.getElementById('tPhone').value.trim(),
-            location: document.getElementById('tLocation').value.trim(),
-            type: document.getElementById('tType').value,
-            budget: Number(document.getElementById('tBudget').value),
-            status: document.getElementById('tStatus').value
+        await createRecord("tenants", {
+            name: tName.value.trim(), phone: tPhone.value.trim(), location: tLocation.value.trim(),
+            type: tType.value, budget: Number(tBudget.value), status: tStatus.value
         });
-        saveData();
-        this.reset();
-        alert('የተከራዩ ፍላጎት ተመዝግቧል!');
+        e.target.reset();
+        alert("የተከራዩ ፍላጎት በFirebase ተመዝግቧል!");
     });
 
-    document.getElementById('workerForm').addEventListener('submit', function(e) {
+    document.getElementById("workerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        workers.push({
-            id: Date.now(),
-            name: document.getElementById('wName').value.trim(),
-            phone: document.getElementById('wPhone').value.trim(),
-            location: document.getElementById('wLocation').value.trim(),
-            role: document.getElementById('wRole').value,
-            exp: document.getElementById('wExp').value.trim(),
-            salary: Number(document.getElementById('wSalary').value),
-            note: document.getElementById('wNote').value.trim()
+        await createRecord("workers", {
+            name: wName.value.trim(), phone: wPhone.value.trim(), location: wLocation.value.trim(),
+            role: wRole.value, exp: wExp.value.trim(), salary: Number(wSalary.value), note: wNote.value.trim()
         });
-        saveData();
-        this.reset();
-        alert('የሰራተኛ መረጃ ተመዝግቧል!');
+        e.target.reset();
+        alert("የሰራተኛ መረጃ በFirebase ተመዝግቧል!");
     });
 
-    document.getElementById('employerForm').addEventListener('submit', function(e) {
+    document.getElementById("employerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        employers.push({
-            id: Date.now(),
-            name: document.getElementById('eName').value.trim(),
-            phone: document.getElementById('ePhone').value.trim(),
-            location: document.getElementById('eLocation').value.trim(),
-            role: document.getElementById('eRole').value,
-            shift: document.getElementById('eShift').value,
-            budget: Number(document.getElementById('eBudget').value),
-            note: document.getElementById('eNote').value.trim()
+        await createRecord("employers", {
+            name: eName.value.trim(), phone: ePhone.value.trim(), location: eLocation.value.trim(),
+            role: eRole.value, shift: eShift.value, budget: Number(eBudget.value), note: eNote.value.trim()
         });
-        saveData();
-        this.reset();
-        alert('የአሰሪ ፍላጎት ተመዝግቧል!');
+        e.target.reset();
+        alert("የአሰሪ ፍላጎት በFirebase ተመዝግቧል!");
     });
 
-    function calcComm(prefix) {
-        const price = Number(document.getElementById(prefix + 'BasePrice').value) || 0;
-        const pct = Number(document.getElementById(prefix + 'Percent').value) || 0;
-        document.getElementById(prefix + 'Amount').value = Math.round((price * pct) / 100);
-    }
-
-    document.getElementById('rentCommissionForm').addEventListener('submit', function(e) {
+    document.getElementById("rentCommissionForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        calcComm('rc');
-        const item = {
-            date: new Date().toLocaleDateString('am-ET'),
-            parties: document.getElementById('rcParties').value.trim(),
-            basePrice: Number(document.getElementById('rcBasePrice').value),
-            percent: Number(document.getElementById('rcPercent').value),
-            amount: Number(document.getElementById('rcAmount').value)
-        };
-        sendCommissionToWhatsApp('የኪራይ', 'rc', item);
+        calcComm("rc");
+        await handleWhatsAppSend("የኪራይ", "rc", {
+            date: new Date().toLocaleDateString("am-ET"),
+            parties: rcParties.value.trim(),
+            basePrice: Number(rcBasePrice.value),
+            percent: Number(rcPercent.value),
+            amount: Number(rcAmount.value)
+        });
     });
 
-    document.getElementById('jobCommissionForm').addEventListener('submit', function(e) {
+    document.getElementById("jobCommissionForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        calcComm('jc');
-        const item = {
-            date: new Date().toLocaleDateString('am-ET'),
-            parties: document.getElementById('jcParties').value.trim(),
-            basePrice: Number(document.getElementById('jcBasePrice').value),
-            percent: Number(document.getElementById('jcPercent').value),
-            amount: Number(document.getElementById('jcAmount').value)
-        };
-        sendCommissionToWhatsApp('የቅጥር', 'jc', item);
+        calcComm("jc");
+        await handleWhatsAppSend("የቅጥር", "jc", {
+            date: new Date().toLocaleDateString("am-ET"),
+            parties: jcParties.value.trim(),
+            basePrice: Number(jcBasePrice.value),
+            percent: Number(jcPercent.value),
+            amount: Number(jcAmount.value)
+        });
     });
 
-    function fillRentCommission(lName, tName, price) {
-        document.getElementById('rcParties').value = `${lName} (አከራይ) ↔ ${tName} (ተከራይ)`;
-        document.getElementById('rcBasePrice').value = price;
-        calcComm('rc');
-        document.getElementById('rcParties').scrollIntoView({ behavior: 'smooth' });
-    }
+    window.fillRentCommission = function(lName, tName, price) {
+        rcParties.value = `${lName} (አከራይ) ↔ ${tName} (ተከራይ)`;
+        rcBasePrice.value = price;
+        calcComm("rc");
+        rcParties.scrollIntoView({ behavior: "smooth" });
+    };
 
-    function fillJobCommission(eName, wName, salary) {
-        document.getElementById('jcParties').value = `${eName} (አሰሪ) ↔ ${wName} (ሰራተኛ)`;
-        document.getElementById('jcBasePrice').value = salary;
-        calcComm('jc');
-        document.getElementById('jcParties').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function deleteItem(type, id) {
-        if (!confirm('ይህን መረጃ መሰረዝ ይፈልጋሉ?')) return;
-        if (type === 'landlord') landlords = landlords.filter(x => x.id !== id);
-        if (type === 'tenant') tenants = tenants.filter(x => x.id !== id);
-        if (type === 'worker') workers = workers.filter(x => x.id !== id);
-        if (type === 'employer') employers = employers.filter(x => x.id !== id);
-        saveData();
-    }
+    window.fillJobCommission = function(eName, wName, salary) {
+        jcParties.value = `${eName} (አሰሪ) ↔ ${wName} (ሰራተኛ)`;
+        jcBasePrice.value = salary;
+        calcComm("jc");
+        jcParties.scrollIntoView({ behavior: "smooth" });
+    };
 
     function sameLocation(a, b) {
-        const x = (a || '').toLowerCase().trim();
-        const y = (b || '').toLowerCase().trim();
+        const x = (a || "").toLowerCase().trim();
+        const y = (b || "").toLowerCase().trim();
         return x && y && (x.includes(y) || y.includes(x));
     }
 
     function renderAdmin() {
-        document.getElementById('statLandlords').textContent = landlords.length;
-        document.getElementById('statTenants').textContent = tenants.length;
-        document.getElementById('statWorkers').textContent = workers.length;
-        document.getElementById('statEmployers').textContent = employers.length;
+        statLandlords.textContent = state.landlords.length;
+        statTenants.textContent = state.tenants.length;
+        statWorkers.textContent = state.workers.length;
+        statEmployers.textContent = state.employers.length;
 
-        document.getElementById('landlordTable').innerHTML = landlords.length ? landlords.map(l => `
+        landlordTable.innerHTML = state.landlords.length ? state.landlords.map(l => `
             <tr>
-                <td><strong>${l.name}</strong><br><small style="color:#64748b">${l.note || ''}</small></td>
-                <td>${l.phone}</td>
-                <td>${l.location}</td>
-                <td>${l.type} (${l.size})</td>
-                <td><span class="badge ${l.material === 'ጭቃ' ? 'badge-mud' : 'badge-gypsum'}">${l.material}</span></td>
-                <td><strong>${l.price.toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('landlord', ${l.id})">ሰርዝ</button></td>
-            </tr>
-        `).join('') : '<tr><td colspan="7" style="text-align:center;">የተመዘገበ ቤት የለም።</td></tr>';
+                <td><strong>${l.name}</strong><br><small style="color:#64748b">${l.note || ""}</small></td>
+                <td>${l.phone}</td><td>${l.location}</td><td>${l.type} (${l.size})</td>
+                <td><span class="badge ${l.material === "ጭቃ" ? "badge-mud" : "badge-gypsum"}">${l.material}</span></td>
+                <td><strong>${Number(l.price).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('landlords','${l.id}')">ሰርዝ</button></td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ቤት የለም።</td></tr>`;
 
-        document.getElementById('tenantTable').innerHTML = tenants.length ? tenants.map(t => `
+        tenantTable.innerHTML = state.tenants.length ? state.tenants.map(t => `
             <tr>
-                <td><strong>${t.name}</strong></td>
-                <td>${t.phone}</td>
-                <td>${t.location}</td>
-                <td>${t.type}</td>
-                <td>${t.status}</td>
-                <td><strong>${t.budget.toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('tenant', ${t.id})">ሰርዝ</button></td>
-            </tr>
-        `).join('') : '<tr><td colspan="7" style="text-align:center;">የተመዘገበ ተከራይ የለም።</td></tr>';
+                <td><strong>${t.name}</strong></td><td>${t.phone}</td><td>${t.location}</td>
+                <td>${t.type}</td><td>${t.status}</td><td><strong>${Number(t.budget).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('tenants','${t.id}')">ሰርዝ</button></td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ተከራይ የለም።</td></tr>`;
 
-        let rentMatchesHtml = '';
-        landlords.forEach(l => {
-            tenants.forEach(t => {
-                if (sameLocation(l.location, t.location) && t.budget >= l.price) {
-                    rentMatchesHtml += `
-                        <div class="match-card">
-                            <div>
-                                <span class="badge badge-match">✅ የሚገናኙ</span>
-                                <strong>${l.name}</strong> (${l.location} - ${l.type}, ${l.price.toLocaleString()} ብር, ${l.material})<br>
-                                <small>↔ <strong>${t.name}</strong> (${t.status}, አቅም: ${t.budget.toLocaleString()} ብር | ስልክ: ${t.phone})</small>
-                            </div>
-                            <button class="btn-sm btn-connect" onclick="fillRentCommission('${l.name}', '${t.name}', ${l.price})">አገናኝና ኮሚሽን አስላ</button>
-                        </div>
-                    `;
-                }
-            });
-        });
-        document.getElementById('rentMatchesList').innerHTML = rentMatchesHtml || '<p style="color:#64748b; text-align:center;">የሚገናኝ አከራይ እና ተከራይ አልተገኘም።</p>';
+        let rentMatches = "";
+        state.landlords.forEach(l => state.tenants.forEach(t => {
+            if (sameLocation(l.location, t.location) && Number(t.budget) >= Number(l.price)) {
+                rentMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${l.name}</strong> (${l.location}, ${Number(l.price).toLocaleString()} ብር) ↔ <strong>${t.name}</strong> (${t.phone})</div>
+                <button class="btn-sm btn-connect" onclick="fillRentCommission('${l.name}','${t.name}',${l.price})">አገናኝና ኮሚሽን አስላ</button></div>`;
+            }
+        }));
+        rentMatchesList.innerHTML = rentMatches || `<p style="color:#64748b;text-align:center;">የሚገናኝ አከራይ እና ተከራይ አልተገኘም።</p>`;
 
-        document.getElementById('workerTable').innerHTML = workers.length ? workers.map(w => `
+        workerTable.innerHTML = state.workers.length ? state.workers.map(w => `
             <tr>
-                <td><strong>${w.name}</strong><br><small style="color:#64748b">${w.note || ''}</small></td>
-                <td>${w.phone}</td>
-                <td>${w.location}</td>
-                <td><span class="badge badge-job">${w.role}</span></td>
-                <td>${w.exp}</td>
-                <td><strong>${w.salary.toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('worker', ${w.id})">ሰርዝ</button></td>
-            </tr>
-        `).join('') : '<tr><td colspan="7" style="text-align:center;">የተመዘገበ ሰራተኛ የለም።</td></tr>';
+                <td><strong>${w.name}</strong><br><small style="color:#64748b">${w.note || ""}</small></td>
+                <td>${w.phone}</td><td>${w.location}</td><td><span class="badge badge-job">${w.role}</span></td>
+                <td>${w.exp}</td><td><strong>${Number(w.salary).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('workers','${w.id}')">ሰርዝ</button></td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ ሰራተኛ የለም።</td></tr>`;
 
-        document.getElementById('employerTable').innerHTML = employers.length ? employers.map(e => `
+        employerTable.innerHTML = state.employers.length ? state.employers.map(e => `
             <tr>
-                <td><strong>${e.name}</strong><br><small style="color:#64748b">${e.note || ''}</small></td>
-                <td>${e.phone}</td>
-                <td>${e.location}</td>
-                <td><span class="badge badge-job">${e.role}</span></td>
-                <td>${e.shift}</td>
-                <td><strong>${e.budget.toLocaleString()} ብር</strong></td>
-                <td><button class="btn-sm btn-del" onclick="deleteItem('employer', ${e.id})">ሰርዝ</button></td>
-            </tr>
-        `).join('') : '<tr><td colspan="7" style="text-align:center;">የተመዘገበ አሰሪ የለም።</td></tr>';
+                <td><strong>${e.name}</strong><br><small style="color:#64748b">${e.note || ""}</small></td>
+                <td>${e.phone}</td><td>${e.location}</td><td><span class="badge badge-job">${e.role}</span></td>
+                <td>${e.shift}</td><td><strong>${Number(e.budget).toLocaleString()} ብር</strong></td>
+                <td><button class="btn-sm btn-del" onclick="deleteItem('employers','${e.id}')">ሰርዝ</button></td>
+            </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;">የተመዘገበ አሰሪ የለም።</td></tr>`;
 
-        let jobMatchesHtml = '';
-        employers.forEach(e => {
-            workers.forEach(w => {
-                const sameRole = e.role === w.role;
-                const locOk = sameLocation(e.location, w.location);
-                const payOk = e.budget >= w.salary;
-                if (sameRole && (locOk || payOk)) {
-                    jobMatchesHtml += `
-                        <div class="match-card">
-                            <div>
-                                <span class="badge badge-match">✅ የሚገናኙ</span>
-                                <strong>${e.name}</strong> (${e.role}, ${e.location}, ${e.shift}, አቅም: ${e.budget.toLocaleString()} ብር)<br>
-                                <small>↔ <strong>${w.name}</strong> (ልምድ: ${w.exp}, ደመወዝ: ${w.salary.toLocaleString()} ብር | ስልክ: ${w.phone})</small>
-                            </div>
-                            <button class="btn-sm btn-connect" style="background: var(--indigo);" onclick="fillJobCommission('${e.name}', '${w.name}', ${w.salary})">አገናኝና ኮሚሽን አስላ</button>
-                        </div>
-                    `;
-                }
-            });
-        });
-        document.getElementById('jobMatchesList').innerHTML = jobMatchesHtml || '<p style="color:#64748b; text-align:center;">የሚገናኝ አሰሪ እና ሰራተኛ አልተገኘም።</p>';
+        let jobMatches = "";
+        state.employers.forEach(e => state.workers.forEach(w => {
+            if (e.role === w.role && (sameLocation(e.location, w.location) || Number(e.budget) >= Number(w.salary))) {
+                jobMatches += `<div class="match-card"><div><span class="badge badge-match">✅ የሚገናኙ</span> <strong>${e.name}</strong> (${e.role}) ↔ <strong>${w.name}</strong> (${w.phone})</div>
+                <button class="btn-sm btn-connect" style="background:var(--indigo)" onclick="fillJobCommission('${e.name}','${w.name}',${w.salary})">አገናኝና ኮሚሽን አስላ</button></div>`;
+            }
+        }));
+        jobMatchesList.innerHTML = jobMatches || `<p style="color:#64748b;text-align:center;">የሚገናኝ አሰሪ እና ሰራተኛ አልተገኘም።</p>`;
     }
 
-    calcComm('rc');
-    calcComm('jc');
+    calcComm("rc");
+    calcComm("jc");
+    bindListeners();
     renderAdmin();
 </script>
-
 </body>
 </html>
