@@ -167,6 +167,42 @@
             font-size: 0.86rem;
         }
 
+        .payment-accounts {
+            background: #ffffff;
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .payment-accounts h3 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+        .acct-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .acct-row:last-child { margin-bottom: 0; }
+        .btn-copy {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
         .admin-subnav {
             display: flex;
             gap: 10px;
@@ -535,6 +571,18 @@
     <div id="commission" class="section">
         <div class="card">
             <h2>💰 የኮሚሽን ማስላያ እና ወደ ዋትሳብ መላኪያ</h2>
+            <div class="payment-accounts">
+                <h3>🏦 የኮሚሽን መክፈያ አካውንቶች (ስም፡ ምህረት ሞላ)</h3>
+                <div class="acct-row">
+                    <span><strong>ቴሌብር (Telebirr):</strong> <code>0948842936</code></span>
+                    <button type="button" class="btn-copy" onclick="copyAcct('0948842936', 'ቴሌብር')">Copy</button>
+                </div>
+                <div class="acct-row">
+                    <span><strong>የኢትዮጵያ ንግድ ባንክ (CBE):</strong> <code>1000486421073</code></span>
+                    <button type="button" class="btn-copy" onclick="copyAcct('1000486421073', 'CBE')">Copy</button>
+                </div>
+            </div>
+
             <div class="comm-switcher">
                 <button id="commBtn-rent" class="active" onclick="showCommissionPanel('rent')">🏠 የኪራይ ኮሚሽን (5%)</button>
                 <button id="commBtn-jobs" onclick="showCommissionPanel('jobs')">💼 የቅጥር ኮሚሽን (5%)</button>
@@ -558,7 +606,7 @@
                         </div>
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። (Storage ስላልበራ ፎቶውን በWhatsApp ውስጥ በእጅ ያያይዙ)</div>
+                    <div class="wa-note">ከከፈሉ በኋላ ስክሪንሾቱን ወደ <strong>0919672364</strong> (WhatsApp) ይላኩ። በሌላ ሊንክ ወይም መልዕክት አይላኩ።</div>
                 </div>
             </div>
 
@@ -580,7 +628,7 @@
                         </div>
                         <button type="submit" class="btn-wa-submit">📲 ወደ ዋትሳብ ላክ</button>
                     </form>
-                    <div class="wa-note">መልዕክቱ ወደ <strong>0919672364</strong> (WhatsApp) ይከፈታል። (Storage ስላልበራ ፎቶውን በWhatsApp ውስጥ በእጅ ያያይዙ)</div>
+                    <div class="wa-note">ከከፈሉ በኋላ ስክሪንሾቱን ወደ <strong>0919672364</strong> (WhatsApp) ይላኩ። በሌላ ሊንክ ወይም መልዕክት አይላኩ።</div>
                 </div>
             </div>
         </div>
@@ -635,6 +683,20 @@
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
     }
+
+    window.copyAcct = async function(value, label) {
+        try {
+            await navigator.clipboard.writeText(value);
+        } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = value;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+        }
+        alert(`${label} አካውንት ተቀድቷል፡ ${value}`);
+    };
 
     function bindListeners() {
         const cols = [
